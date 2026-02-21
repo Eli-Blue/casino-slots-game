@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 Casino Slots Machine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="casino-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎰 CASINO SLOTS 🎰</h1>
+            <p>Test Your Luck & Win Big!</p>
+        </header>
+
+        <!-- Main Game Area -->
+        <div class="game-wrapper">
+            <!-- Slots Machine -->
+            <div class="slots-machine">
+                <!-- Display Board -->
+                <div class="display-board">
+                    <div class="balance-display">
+                        <div class="label">Balance</div>
+                        <div class="amount" id="balance">$1000</div>
+                    </div>
+                    <div class="win-display">
+                        <div class="label">Last Win</div>
+                        <div class="amount win" id="lastWin">$0</div>
+                    </div>
+                </div>
+
+                <!-- Reels Container -->
+                <div class="reels-container">
+                    <div class="reel" id="reel1">
+                        <div class="reel-item">🍒</div>
+                        <div class="reel-item">🍋</div>
+                        <div class="reel-item">🍊</div>
+                        <div class="reel-item">⭐</div>
+                        <div class="reel-item">💎</div>
+                        <div class="reel-item">🔔</div>
+                        <div class="reel-item">7️⃣</div>
+                        <div class="reel-item">🎯</div>
+                    </div>
+                    <div class="reel" id="reel2">
+                        <div class="reel-item">🍒</div>
+                        <div class="reel-item">🍋</div>
+                        <div class="reel-item">🍊</div>
+                        <div class="reel-item">⭐</div>
+                        <div class="reel-item">💎</div>
+                        <div class="reel-item">🔔</div>
+                        <div class="reel-item">7️⃣</div>
+                        <div class="reel-item">🎯</div>
+                    </div>
+                    <div class="reel" id="reel3">
+                        <div class="reel-item">🍒</div>
+                        <div class="reel-item">🍋</div>
+                        <div class="reel-item">🍊</div>
+                        <div class="reel-item">⭐</div>
+                        <div class="reel-item">💎</div>
+                        <div class="reel-item">🔔</div>
+                        <div class="reel-item">7️⃣</div>
+                        <div class="reel-item">🎯</div>
+                    </div>
+                </div>
+
+                <!-- Win Message -->
+                <div class="win-message" id="winMessage"></div>
+
+                <!-- Controls -->
+                <div class="controls">
+                    <div class="bet-controls">
+                        <label for="betAmount">Bet Amount:</label>
+                        <div class="bet-input-group">
+                            <button class="bet-btn" onclick="decreaseBet()">−</button>
+                            <input type="number" id="betAmount" value="10" min="1" max="500">
+                            <button class="bet-btn" onclick="increaseBet()">+</button>
+                        </div>
+                        <div class="quick-bets">
+                            <button class="quick-bet" onclick="setBet(10)">$10</button>
+                            <button class="quick-bet" onclick="setBet(25)">$25</button>
+                            <button class="quick-bet" onclick="setBet(50)">$50</button>
+                            <button class="quick-bet" onclick="setBet(100)">$100</button>
+                        </div>
+                    </div>
+
+                    <button class="spin-btn" id="spinBtn" onclick="spin()">SPIN</button>
+
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="label">Total Bet:</span>
+                            <span id="totalBet">$10</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">Spins:</span>
+                            <span id="spinCount">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paytable -->
+                <div class="paytable">
+                    <h3>💰 PAYTABLE 💰</h3>
+                    <div class="paytable-content">
+                        <div class="payline">
+                            <span>🎯🎯🎯</span>
+                            <span class="payout">500x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>7️⃣7️⃣7️⃣</span>
+                            <span class="payout">250x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>💎💎💎</span>
+                            <span class="payout">100x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>🔔🔔🔔</span>
+                            <span class="payout">50x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>⭐⭐⭐</span>
+                            <span class="payout">25x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>🍊🍊🍊</span>
+                            <span class="payout">15x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>🍋🍋🍋</span>
+                            <span class="payout">10x Bet</span>
+                        </div>
+                        <div class="payline">
+                            <span>🍒🍒🍒</span>
+                            <span class="payout">5x Bet</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Info -->
+                <div class="game-info">
+                    <button class="info-btn" onclick="toggleInfo()">ℹ️ How to Play</button>
+                    <button class="info-btn" onclick="resetGame()">🔄 Reset Balance</button>
+                </div>
+
+                <!-- Info Modal -->
+                <div class="modal" id="infoModal">
+                    <div class="modal-content">
+                        <span class="close" onclick="toggleInfo()">&times;</span>
+                        <h2>How to Play</h2>
+                        <p><strong>1. Set Your Bet:</strong> Use the +/- buttons or quick bet buttons to set your wager.</p>
+                        <p><strong>2. Spin:</strong> Click the SPIN button to spin the reels.</p>
+                        <p><strong>3. Win:</strong> Match three symbols to win the payout shown in the paytable.</p>
+                        <p><strong>4. Payouts:</strong> Different combinations pay different amounts based on the paytable.</p>
+                        <p><strong>Remember:</strong> Play responsibly and have fun! 🎰</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🎰 Enjoy the Game Responsibly 🎰</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
